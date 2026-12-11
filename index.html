@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="ChronoSkins — a Minecraft skin editor by Chronosphear.">
+  <title>ChronoSkins | Minecraft Skin Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CHRONO<span class="purple">SKINS</span><small>BY CHRONOSPEAR</small></span></a>
+    <div class="top-actions">
+      <span class="status"><i></i> LOCAL EDITOR</span>
+      <button class="button button-quiet" id="importButton">Import skin</button>
+      <button class="button button-primary" id="downloadButton">Download PNG <span>↓</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel tools-panel">
+      <div class="panel-heading"><span>TOOLS</span><span class="muted">01 / EDIT</span></div>
+      <div class="tool-grid">
+        <button class="tool active" data-tool="brush" title="Brush"><b>✎</b><span>Brush</span></button>
+        <button class="tool" data-tool="eraser" title="Eraser"><b>◩</b><span>Eraser</span></button>
+        <button class="tool" data-tool="fill" title="Fill"><b>▧</b><span>Fill</span></button>
+        <button class="tool" data-tool="picker" title="Color picker"><b>⌖</b><span>Picker</span></button>
+      </div>
+
+      <div class="section">
+        <label class="section-title" for="colorPicker">COLOR</label>
+        <div class="color-row">
+          <input id="colorPicker" type="color" value="#8b5cf6">
+          <input id="hexColor" type="text" value="#8B5CF6" maxlength="7" aria-label="Hex color">
+        </div>
+        <div class="swatches" id="swatches">
+          <button style="--swatch:#171321" data-color="#171321" aria-label="Dark"></button>
+          <button style="--swatch:#8b5cf6" data-color="#8b5cf6" aria-label="Purple"></button>
+          <button style="--swatch:#c4b5fd" data-color="#c4b5fd" aria-label="Lavender"></button>
+          <button style="--swatch:#ffffff" data-color="#ffffff" aria-label="White"></button>
+          <button style="--swatch:#ef4444" data-color="#ef4444" aria-label="Red"></button>
+          <button style="--swatch:#f59e0b" data-color="#f59e0b" aria-label="Orange"></button>
+          <button style="--swatch:#22c55e" data-color="#22c55e" aria-label="Green"></button>
+          <button style="--swatch:#38bdf8" data-color="#38bdf8" aria-label="Blue"></button>
+        </div>
+      </div>
+
+      <div class="section">
+        <label class="section-title" for="brushSize">BRUSH SIZE <strong id="brushSizeValue">1 px</strong></label>
+        <input id="brushSize" class="range" type="range" min="1" max="8" value="1">
+      </div>
+
+      <div class="section">
+        <span class="section-title">PLAYER MODEL</span>
+        <div class="model-switch">
+          <button class="selected" data-model="classic">Classic</button>
+          <button data-model="slim">Slim</button>
+        </div>
+        <p class="hint">Classic uses 4px arms. Slim uses 3px arms.</p>
+      </div>
+
+      <div class="section">
+        <span class="section-title">CANVAS</span>
+        <div class="button-stack">
+          <button class="button button-outline" id="undoButton">↶ Undo</button>
+          <button class="button button-outline" id="clearButton">Clear canvas</button>
+        </div>
+      </div>
+      <div class="tip"><span>✦</span><p><b>Quick tip</b><br>Import a skin PNG to start editing, or paint directly on the 64×64 canvas.</p></div>
+    </aside>
+
+    <section class="center-column">
+      <div class="editor-heading">
+        <div><p class="eyebrow">SKIN WORKSHOP</p><h1>Create your <span class="purple">character.</span></h1><p class="subheading">Every pixel tells your story.</p></div>
+        <div class="canvas-meta"><span class="live-dot"></span> 64 × 64 PNG <span class="divider-dot">•</span> RGBA</div>
+      </div>
+      <div class="panel canvas-panel">
+        <div class="canvas-toolbar"><span>TEXTURE EDITOR</span><div><button id="gridButton" class="mini-button selected">Grid</button><button id="zoomOut" class="mini-button">−</button><span id="zoomLabel">8×</span><button id="zoomIn" class="mini-button">+</button></div></div>
+        <div class="canvas-stage"><canvas id="skinCanvas" width="64" height="64" aria-label="64 by 64 Minecraft skin texture editor"></canvas></div>
+        <div class="canvas-footer"><span id="cursorPosition">X: -- Y: --</span><span>Transparent pixels are preserved</span></div>
+      </div>
+      <div class="panel guide-panel">
+        <div><span class="guide-icon">✦</span><div><b>New to skin editing?</b><p>Minecraft skins use a 64×64 texture. Import an existing skin, then edit pixels and export your PNG.</p></div></div>
+        <a href="https://minecraft.wiki/w/Skin" target="_blank" rel="noreferrer">Skin format guide ↗</a>
+      </div>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="panel-heading"><span>3D PREVIEW</span><span class="muted">LIVE</span></div>
+      <div class="preview-stage"><canvas id="skinPreview"></canvas><div id="previewFallback" class="preview-fallback"><div class="silhouette"><div class="sil-head"></div><div class="sil-body"></div><div class="sil-arms"></div><div class="sil-legs"></div></div><p>3D preview loading…</p></div></div>
+      <div class="preview-controls"><span>DRAG TO ROTATE</span><button id="resetView" class="mini-button">Reset view ↻</button></div>
+      <div class="preview-info"><div><span>FORMAT</span><b>PNG / 64×64</b></div><div><span>MODEL</span><b id="modelLabel">Classic Steve</b></div><div><span>FILE</span><b id="fileLabel">Untitled.png</b></div></div>
+      <button class="button button-primary full-width" id="previewDownload">Export skin <span>↓</span></button>
+      <p class="privacy-note">Your skin stays in your browser. No uploads are sent to a server.</p>
+    </aside>
+  </main>
+  <input id="fileInput" type="file" accept="image/png" hidden>
+  <footer>CHRONOSKINS <span>✦</span> MADE FOR THE BLOCKY WORLD</footer>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
