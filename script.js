@@ -194,7 +194,48 @@ document.querySelector("#resetView").addEventListener("click",()=>{
   if(viewer){viewer.camera.position.set(0,0,35);viewer.controls.reset();}
 });
 
+function fillRegion(x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+function createDefaultSteve() {
+  // Standard Minecraft 64×64 UV texture coordinates. Transparent overlay areas remain empty.
+  const skin="#bd8b62", skinLight="#d6a477", skinDark="#946344";
+  const hair="#49301f", hairLight="#62432b";
+  const shirt="#2879a8", shirtLight="#3c91bd", shirtDark="#1d587e";
+  const pants="#354b9a", pantsLight="#4962b5", pantsDark="#263875", shoes="#493b32";
+  // Head: top, bottom, right, front, left, back.
+  [[8,0,8,8],[16,0,8,8],[0,8,8,8],[8,8,8,8],[16,8,8,8],[24,8,8,8]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,skin));
+  fillRegion(8,0,8,8,hair); fillRegion(0,8,8,8,hair); fillRegion(16,8,8,8,hair); fillRegion(24,8,8,8,hair);
+  fillRegion(8,8,8,2,hair);
+  fillRegion(9,12,2,2,"#ffffff"); fillRegion(13,12,2,2,"#ffffff");
+  fillRegion(10,12,1,2,"#3b6f9c"); fillRegion(14,12,1,2,"#3b6f9c");
+  fillRegion(11,15,2,1,"#70452f");
+  // Head outer layer: hair cap.
+  fillRegion(40,0,8,8,hair); fillRegion(32,8,8,8,hair); fillRegion(40,8,8,2,hair);
+  fillRegion(48,8,8,8,hairLight); fillRegion(56,8,8,8,hair);
+  // Torso base layer: top, bottom, right, front, left, back.
+  [[20,16,8,4],[28,16,8,4],[16,20,4,12],[20,20,8,12],[28,20,4,12],[32,20,8,12]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,shirt));
+  fillRegion(20,20,8,3,shirtLight); fillRegion(20,16,8,4,shirtLight);
+  fillRegion(16,20,4,12,shirtDark); fillRegion(32,20,8,12,shirtDark);
+  // Right arm, classic 4px wide.
+  [[44,16,4,4],[48,16,4,4],[40,20,4,12],[44,20,4,12],[48,20,4,12],[52,20,4,12]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,skin));
+  fillRegion(44,20,4,5,skinLight); fillRegion(44,25,4,7,shirt); fillRegion(44,16,4,4,skinLight);
+  fillRegion(40,25,4,7,shirtDark); fillRegion(48,25,4,7,shirtDark);
+  // Left arm.
+  [[36,48,4,4],[40,48,4,4],[32,52,4,12],[36,52,4,12],[40,52,4,12],[44,52,4,12]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,skin));
+  fillRegion(36,52,4,5,skinLight); fillRegion(36,57,4,7,shirt); fillRegion(36,48,4,4,skinLight);
+  fillRegion(32,57,4,7,shirtDark); fillRegion(40,57,4,7,shirtDark);
+  // Right leg.
+  [[4,16,4,4],[8,16,4,4],[0,20,4,12],[4,20,4,12],[8,20,4,12],[12,20,4,12]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,pants));
+  fillRegion(4,20,4,7,pantsLight); fillRegion(4,27,4,5,shoes); fillRegion(0,20,4,12,pantsDark);
+  // Left leg.
+  [[20,48,4,4],[24,48,4,4],[16,52,4,12],[20,52,4,12],[24,52,4,12],[28,52,4,12]].forEach(([x,y,w,h])=>fillRegion(x,y,w,h,pants));
+  fillRegion(20,52,4,7,pantsLight); fillRegion(20,59,4,5,shoes); fillRegion(16,52,4,12,pantsDark);
+}
+
 ctx.clearRect(0,0,64,64);
+createDefaultSteve();
 setZoom(8);refreshCanvas();
 try {
   viewer = new SkinViewer({canvas:previewCanvas,width:270,height:330,skin:null});
